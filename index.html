@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal Digital - O Ecossistema Definitivo dos Designers de Elite</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#05070B',
+                        brandPurple: '#6366F1',
+                        brandViolet: '#8B5CF6',
+                        brandDeepPurple: '#4C1D95',
+                        brandNeonCyan: '#00F0FF',
+                        brandNeonGreen: '#00FF66'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05070B;
+            overflow-x: hidden;
+        }
+
+        /* Degradês de Fundo Cyberpunk e Glows */
+        .hero-glow {
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.18) 0%, transparent 50%);
+        }
+
+        /* Efeito de Vidro Flutuante (Glassmorphism) */
+        .glass-card {
+            background: rgba(13, 14, 22, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Perspectiva 3D Real para os Mockups */
+        .perspective-container {
+            perspective: 1200px;
+        }
+        
+        .laptop-screen-tilt {
+            transform: rotateY(-18deg) rotateX(8deg) rotateZ(2deg);
+            transform-style: preserve-3d;
+            box-shadow: -20px 20px 50px rgba(0, 0, 0, 0.7);
+            transition: transform 0.5s ease;
+        }
+        
+        .laptop-screen-tilt:hover {
+            transform: rotateY(-10deg) rotateX(4deg) rotateZ(1deg);
+        }
+
+        .phone-tilt {
+            transform: rotateY(15deg) rotateX(5deg) translateZ(30px);
+            box-shadow: 15px 15px 40px rgba(0,0,0,0.6);
+            transition: transform 0.5s ease;
+        }
+
+        .phone-tilt:hover {
+            transform: rotateY(5deg) rotateX(2deg) translateZ(40px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4C1D95;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-200">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#05070B]/85 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <img src="arsenal-logo.png" alt="Arsenal Digital" class="h-12 w-auto">
+                </a>
+                
+                <!-- Links Desktop -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-semibold text-brandNeonCyan relative after:absolute after:bottom-[-6px] after:left-0 after:w-full after:h-[2px] after:bg-brandNeonCyan">HOME</a>
+                    <a href="#benefits" class="text-sm font-semibold text-gray-400 hover:text-white transition duration-200">VANTAGENS</a>
+                    <a href="#comunidade-interna" class="text-sm font-semibold text-gray-400 hover:text-white transition duration-200">A COMUNIDADE</a>
+                    <a href="#services" class="text-sm font-semibold text-gray-400 hover:text-white transition duration-200">MÓDULOS</a>
+                    <a href="#packs" class="text-sm font-semibold text-gray-400 hover:text-white transition duration-200">PACKS DE EDIÇÃO</a>
+                    <a href="#previa" class="text-sm font-semibold text-gray-400 hover:text-white transition duration-200">PRÉVIA DE MATERIAIS</a>
+                    <a href="#pricing-standalone" class="text-sm font-semibold text-gray-400 hover:text-white transition duration-200">PREÇO</a>
+                </div>
+
+                <!-- Sociais e Botão Hamburguer -->
+                <div class="flex items-center gap-4">
+                    <div class="hidden sm:flex items-center gap-3">
+                        <a href="https://discord.gg" target="_blank" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#5865F2] flex items-center justify-center text-gray-400 hover:text-white transition duration-200"><i class="fa-brands fa-discord text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-brandPurple flex items-center justify-center text-gray-400 hover:text-white transition duration-200"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="https://t.me" target="_blank" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#229ED9] flex items-center justify-center text-gray-400 hover:text-white transition duration-200"><i class="fa-brands fa-telegram text-sm"></i></a>
+                    </div>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-400 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#05070B] border-b border-white/5 px-4 pt-2 pb-4 space-y-2">
+            <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-white/5">HOME</a>
+            <a href="#benefits" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-white/5">VANTAGENS</a>
+            <a href="#comunidade-interna" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-white/5">A COMUNIDADE</a>
+            <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-white/5">MÓDULOS</a>
+            <a href="#packs" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-white/5">PACKS DE EDIÇÃO</a>
+            <a href="#previa" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-white/5">PRÉVIA DE MATERIAIS</a>
+            <a href="#pricing-standalone" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-white/5">PREÇO</a>
+        </div>
+    </nav>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5588992583281?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20comunidade%20no%20Discord%20do%20Arsenal%20Digital" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg shadow-[#25D366]/40 hover:scale-110 transition-transform duration-300">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- HERO SECTION WITH LAPTOP & PHONE MOCKUPS -->
+    <section id="home" class="hero-glow pt-32 pb-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-5 flex flex-col gap-6 text-left relative z-10">
+                    <span class="text-sm font-bold tracking-widest text-brandNeonCyan uppercase">// COMUNIDADE EXCLUSIVA</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-white">
+                        O ARSENAL DEFINITIVO PARA <span class="bg-gradient-to-r from-brandPurple via-brandViolet to-brandNeonCyan bg-clip-text text-transparent">DESIGNERS</span> DE ELITE
+                    </h1>
+                    
+                    <!-- Sub-bullets -->
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-400 font-semibold">
+                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brandNeonGreen"></span>10K+ Mockups Premium</span>
+                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brandNeonGreen"></span>Packs de Edição 200GB+</span>
+                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brandNeonGreen"></span>Acesso Imediato</span>
+                    </div>
+
+                    <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-lg">
+                        Tudo o que você precisa para apresentar seus projetos como uma agência de milhões. Tenha acesso a milhares de arquivos editáveis e faça parte do maior ecossistema de criativos do país.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-wrap items-center gap-4 mt-2">
+                        <a href="#pricing-standalone" class="bg-gradient-to-r from-brandPurple to-brandViolet hover:from-brandPurple/90 hover:to-brandViolet/90 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-brandPurple/30 transform hover:-translate-y-0.5 transition duration-200 flex items-center gap-3">
+                            GARANTIR ACESSO AGORA <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#packs" class="border border-white/20 hover:border-white/40 text-white font-bold px-8 py-4 rounded-xl hover:bg-white/5 transition duration-200 flex items-center gap-3">
+                            VER PACKS DE EDIÇÃO <i class="fa-regular fa-circle-play"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna de Mockups 3D (Laptop e Smartphone Integrados com Discord) -->
+                <div class="lg:col-span-7 relative flex justify-center items-center perspective-container py-12">
+                    <!-- Glow de Fundo das Telas -->
+                    <div class="absolute w-80 h-80 bg-brandPurple/20 rounded-full blur-[80px]"></div>
+
+                    <!-- Laptop 3D -->
+                    <div class="relative w-[340px] sm:w-[500px] laptop-screen-tilt z-20">
+                        <div class="bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-700/60 shadow-2xl relative overflow-hidden aspect-[16/10]">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/10 pointer-events-none z-50"></div>
+                            
+                            <!-- Discord UI inside Laptop Screen -->
+                            <div class="w-full h-full bg-[#1e1f22] rounded-lg overflow-hidden border border-white/5 flex text-white font-sans select-none text-left">
+                                <!-- Servers Column -->
+                                <div class="w-[12%] bg-[#111214] flex flex-col items-center py-2 gap-2 shrink-0">
+                                    <div class="w-5 h-5 sm:w-8 sm:h-8 rounded-[35%] bg-[#5865F2] flex items-center justify-center text-[10px] sm:text-sm hover:rounded-[25%] transition-all cursor-pointer">
+                                        <i class="fa-brands fa-discord text-white"></i>
+                                    </div>
+                                    <div class="w-4 sm:w-8 h-[2px] bg-white/10 rounded"></div>
+                                    <div class="w-5 h-5 sm:w-8 sm:h-8 rounded-[25%] bg-gradient-to-br from-brandPurple to-brandViolet flex items-center justify-center text-[8px] sm:text-xs font-bold cursor-pointer relative group">
+                                        AD
+                                        <div class="absolute left-0 w-1 h-3 sm:h-5 bg-white rounded-r -ml-[6px] sm:-ml-[9px]"></div>
+                                    </div>
+                                    <div class="w-5 h-5 sm:w-8 sm:h-8 rounded-[50%] bg-[#2b2d31] hover:bg-brandNeonGreen hover:rounded-[25%] flex items-center justify-center text-[10px] sm:text-sm text-gray-400 hover:text-white transition-all cursor-pointer">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Channels Column -->
+                                <div class="w-[28%] bg-[#2b2d31] flex flex-col justify-between shrink-0">
+                                    <div>
+                                        <div class="h-6 sm:h-10 border-b border-[#1f2023] px-2 sm:px-3 flex items-center justify-between font-bold text-[8px] sm:text-xs text-white">
+                                            <span class="truncate">ARSENAL DIGITAL</span>
+                                            <i class="fa-solid fa-chevron-down text-gray-400 text-[6px] sm:text-[10px]"></i>
+                                        </div>
+                                        <div class="p-1 sm:p-2 flex flex-col gap-0.5 sm:gap-1 text-[7px] sm:text-[11px] text-gray-400">
+                                            <div class="flex items-center gap-1 px-1 py-0.5 sm:py-1 rounded bg-white/5 text-white cursor-pointer font-semibold">
+                                                <span class="text-gray-400">#</span> pack-recursos
+                                            </div>
+                                            <div class="flex items-center gap-1 px-1 py-0.5 sm:py-1 rounded hover:bg-white/5 hover:text-gray-200 cursor-pointer">
+                                                <span>#</span> mockup-packaging
+                                            </div>
+                                            <div class="flex items-center gap-1 px-1 py-0.5 sm:py-1 rounded hover:bg-white/5 hover:text-gray-200 cursor-pointer">
+                                                <span>#</span> texturas-e-overlays
+                                            </div>
+                                            <div class="flex items-center gap-1 px-1 py-0.5 sm:py-1 rounded hover:bg-white/5 hover:text-gray-200 cursor-pointer">
+                                                <span>#</span> sfx-sound-effects
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="h-6 sm:h-10 bg-[#232428] px-1 sm:px-2 flex items-center justify-between text-[6px] sm:text-[10px]">
+                                        <div class="flex items-center gap-1 truncate">
+                                            <div class="w-3.5 h-3.5 sm:w-6 sm:h-6 rounded-full bg-[#8B5CF6] flex items-center justify-center font-bold text-white shrink-0 text-[6px] sm:text-[9px] relative">
+                                                PS
+                                                <div class="absolute bottom-0 right-0 w-1 sm:w-2 h-1 sm:h-2 bg-green-500 rounded-full border border-[#232428]"></div>
+                                            </div>
+                                            <div class="flex flex-col truncate leading-tight">
+                                                <span class="font-bold text-white text-[6px] sm:text-[10px]">designer_elite</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chat Area -->
+                                <div class="flex-grow bg-[#313338] flex flex-col justify-between">
+                                    <div class="h-6 sm:h-10 border-b border-[#1f2023] px-2 sm:px-4 flex items-center justify-between text-[8px] sm:text-xs text-white">
+                                        <div class="flex items-center gap-1.5 font-bold">
+                                            <span class="text-gray-400 text-[10px] sm:text-base font-normal">#</span>
+                                            <span>pack-recursos</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex-grow p-2 sm:p-4 overflow-y-auto flex flex-col gap-2 sm:gap-4 justify-start">
+                                        <div class="flex gap-2 text-left">
+                                            <div class="w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-brandPurple to-[#5865F2] flex items-center justify-center font-bold text-white text-[6px] sm:text-[10px] shrink-0">AD</div>
+                                            <div class="flex-grow">
+                                                <div class="flex items-center gap-1 leading-none">
+                                                    <span class="font-bold text-[8px] sm:text-xs text-brandPurple">Arsenal Bot</span>
+                                                    <span class="bg-[#5865F2] text-white text-[5px] sm:text-[8px] font-bold px-1.5 py-0.5 rounded leading-none">SISTEMA</span>
+                                                </div>
+                                                <p class="text-gray-300 text-[7px] sm:text-[11px] mt-1 leading-normal">
+                                                    🚀 <strong>Super Pack de Edição de 200GB Liberado!</strong> Todos os backgrounds animados, transições de 7.2GB e Overlays de 12GB já estão indexados no canal de download direto.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-2 sm:p-4">
+                                        <div class="bg-[#383a40] rounded-lg p-1.5 sm:p-2.5 flex items-center gap-2">
+                                            <span class="text-[#83858c] text-[7px] sm:text-[11px] flex-grow text-left">Baixar recursos do Arsenal...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-2.5 sm:h-3.5 bg-gradient-to-r from-slate-400 via-slate-200 to-slate-400 rounded-b-xl w-[105%] -ml-[2.5%] relative z-10 shadow-lg"></div>
+                    </div>
+
+                    <!-- Smartphone Mockup Overlapping -->
+                    <div class="absolute right-0 bottom-4 w-[110px] sm:w-[160px] phone-tilt z-30">
+                        <div class="bg-slate-900 rounded-[24px] sm:rounded-[36px] p-1.5 sm:p-2 border border-slate-700/60 shadow-2xl overflow-hidden aspect-[9/19.5] relative">
+                            <div class="absolute inset-x-0 top-0 h-4 bg-slate-950 flex justify-center items-center z-50">
+                                <div class="w-10 sm:w-16 h-2 sm:h-3 bg-black rounded-full"></div>
+                            </div>
+                            <!-- Screen Content: Discord Mobile Chat UI -->
+                            <div class="w-full h-full rounded-[18px] sm:rounded-[28px] overflow-hidden bg-[#313338] relative flex flex-col font-sans text-white select-none">
+                                <!-- Status Bar -->
+                                <div class="h-5 sm:h-6 w-full flex justify-between items-center px-3 text-[7px] sm:text-[9px] text-white/70 pt-1.5 sm:pt-2">
+                                    <span>9:41</span>
+                                    <div class="flex gap-1 text-[6px] sm:text-[8px]">
+                                        <i class="fa-solid fa-signal"></i>
+                                        <i class="fa-solid fa-wifi"></i>
+                                        <i class="fa-solid fa-battery-full"></i>
+                                    </div>
+                                </div>
+                                <!-- Header -->
+                                <div class="h-8 sm:h-12 border-b border-[#1f2023] flex items-center px-3 gap-2 shadow-sm bg-[#313338] z-10 shrink-0">
+                                    <i class="fa-solid fa-bars text-gray-400 text-[10px] sm:text-sm"></i>
+                                    <div class="flex items-center gap-1 font-bold text-[10px] sm:text-sm">
+                                        <span class="text-gray-400 text-sm sm:text-lg font-normal">#</span>
+                                        <span class="truncate">pack-recursos</span>
+                                    </div>
+                                </div>
+                                <!-- Chat Area -->
+                                <div class="flex-grow p-2 sm:p-3 flex flex-col gap-3 overflow-hidden relative">
+                                    <div class="flex gap-2">
+                                        <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-brandPurple to-[#5865F2] flex items-center justify-center font-bold text-[7px] sm:text-[10px] shrink-0 mt-0.5">AD</div>
+                                        <div class="flex-grow">
+                                            <div class="flex items-center gap-1.5 leading-none mb-1">
+                                                <span class="font-bold text-[9px] sm:text-xs text-brandPurple">Arsenal Bot</span>
+                                                <span class="bg-[#5865F2] text-white text-[6px] sm:text-[8px] font-bold px-1 py-0.5 rounded">BOT</span>
+                                            </div>
+                                            <div class="bg-[#2b2d31] p-1.5 sm:p-2 rounded-lg text-[8px] sm:text-[10px] text-gray-300 border border-[#1f2023] shadow-sm leading-snug">
+                                                📁 <strong>Pack de Texturas 4K</strong><br>
+                                                Link de download liberado na sala VIP.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-[7px] sm:text-[10px] shrink-0 mt-0.5">M</div>
+                                        <div>
+                                            <div class="flex items-center gap-1.5 leading-none mb-1">
+                                                <span class="font-bold text-[9px] sm:text-xs text-emerald-400">Membro Elite</span>
+                                            </div>
+                                            <div class="text-[8px] sm:text-[10px] text-gray-300 leading-snug">
+                                                Top demais!! Baixando agora 🔥
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Input -->
+                                <div class="h-10 sm:h-14 px-2 sm:px-3 pb-2 sm:pb-4 pt-1.5 sm:pt-2 bg-[#313338] shrink-0">
+                                    <div class="bg-[#383a40] h-full rounded-full flex items-center px-3 gap-2 text-gray-400">
+                                        <i class="fa-solid fa-circle-plus text-[10px] sm:text-sm"></i>
+                                        <span class="text-[8px] sm:text-[10px] truncate">Conversar em #pack...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: FEATURES & BENEFITS GRID -->
+    <section id="benefits" class="bg-[#090C15] border-y border-white/5 py-12 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Benefit 1 -->
+                <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brandNeonGreen/10 flex items-center justify-center text-brandNeonGreen text-2xl shrink-0">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="text-sm font-extrabold text-white uppercase tracking-wider">DOWNLOAD IMEDIATO</h4>
+                        <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Links diretos no Discord. Sem anúncios chatos ou protetores de links.</p>
+                    </div>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brandNeonCyan/10 flex items-center justify-center text-brandNeonCyan text-2xl shrink-0">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="text-sm font-extrabold text-white uppercase tracking-wider">ATUALIZAÇÃO MENSAL</h4>
+                        <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Novos mockups premium, texturas e assets adicionados constantemente todo mês.</p>
+                    </div>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brandViolet/10 flex items-center justify-center text-brandViolet text-2xl shrink-0">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="text-sm font-extrabold text-white uppercase tracking-wider">NETWORKING DE ELITE</h4>
+                        <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Canal de networking entre membros e profissionais do mercado.</p>
+                    </div>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brandPurple/10 flex items-center justify-center text-brandPurple text-2xl shrink-0">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="text-sm font-extrabold text-white uppercase tracking-wider">FUTURO PREMIUM</h4>
+                        <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Aprenda de forma prática a valorizar seu passe criativo e cobrar 5 dígitos por projeto.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: INSIDE THE COMMUNITY SHOWCASE -->
+    <section id="comunidade-interna" class="bg-[#05070B] py-24 relative z-20 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <span class="text-sm font-bold uppercase tracking-[4px] text-brandNeonCyan">// POR DENTRO DA MATRIZ</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-3 uppercase tracking-tight">
+                    VEJA POR DENTRO DA COMUNIDADE
+                </h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                    Nossa estrutura interna no Discord é milimetricamente organizada para poupar seu tempo. Sem bagunça, sem enrolação. Encontre o que precisa em poucos cliques.
+                </p>
+                <div class="w-24 h-1 bg-gradient-to-r from-brandPurple to-brandNeonCyan mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Smartphone Mockup -->
+                <div class="lg:col-span-6 flex justify-center items-center relative">
+                    <!-- Glow Traseiro para realçar o celular -->
+                    <div class="absolute w-72 h-96 bg-brandPurple/15 rounded-full blur-[70px]"></div>
+
+                    <!-- Smartphone Mockup Chassis -->
+                    <div class="relative w-[220px] sm:w-[260px] rounded-[40px] p-2 sm:p-3 bg-slate-950 border-[4px] border-slate-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden transition-all duration-500 hover:border-brandNeonCyan/40 hover:shadow-[0_0_35px_rgba(0,240,255,0.15)]">
+                        
+                        <!-- Notch do Celular -->
+                        <div class="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-full z-30 flex items-center justify-center">
+                            <div class="w-8 h-1 bg-white/25 rounded-full"></div>
+                        </div>
+
+                        <!-- Screen Content: Discord Mobile Channel List UI -->
+                        <div class="w-full h-full rounded-[32px] overflow-hidden bg-[#2b2d31] relative aspect-[9/19.5] flex flex-col font-sans text-white select-none transition-transform duration-700 hover:scale-[1.02]">
+                             <!-- Status Bar -->
+                            <div class="h-8 w-full flex justify-between items-center px-6 text-[10px] text-white/70 pt-2 bg-[#2b2d31]">
+                                <span>9:41</span>
+                                <div class="flex gap-1.5">
+                                    <i class="fa-solid fa-signal"></i>
+                                    <i class="fa-solid fa-wifi"></i>
+                                    <i class="fa-solid fa-battery-full"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Header / Server Banner -->
+                            <div class="h-28 bg-gradient-to-br from-brandDeepPurple to-[#05070B] relative flex items-end p-4 shadow-md shrink-0 border-b border-white/5">
+                                <div class="absolute inset-0 bg-brandViolet/20 mix-blend-overlay"></div>
+                                <h2 class="font-black text-xl relative z-10 leading-tight tracking-tight shadow-black drop-shadow-md">ARSENAL<br>DIGITAL</h2>
+                            </div>
+                            
+                            <!-- Channel List -->
+                            <div class="flex-grow overflow-hidden flex flex-col gap-1 p-3 pt-4 custom-scrollbar">
+                                <!-- Category: Início -->
+                                <div class="flex items-center gap-1.5 px-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                                    <i class="fa-solid fa-chevron-down text-[8px]"></i>
+                                    INÍCIO
+                                </div>
+                                <div class="flex items-center gap-2.5 px-2 py-2 rounded-lg bg-white/10 text-white cursor-pointer mb-2">
+                                    <span class="text-gray-400 text-base leading-none">#</span> 
+                                    <span class="font-bold text-sm">boas-vindas</span>
+                                </div>
+
+                                <!-- Category: Packs -->
+                                <div class="flex items-center gap-1.5 px-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 mt-2">
+                                    <i class="fa-solid fa-chevron-down text-[8px]"></i>
+                                    PACKS & RECURSOS
+                                </div>
+                                <div class="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-white/5 text-gray-300 cursor-pointer">
+                                    <span class="text-gray-500 text-base leading-none">#</span> 
+                                    <span class="font-medium text-sm text-gray-400">texturas-4k</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-white/5 text-gray-300 cursor-pointer">
+                                    <span class="text-gray-500 text-base leading-none">#</span> 
+                                    <span class="font-medium text-sm text-gray-400">mockups-premium</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-white/5 text-gray-300 cursor-pointer">
+                                    <span class="text-gray-500 text-base leading-none">#</span> 
+                                    <span class="font-medium text-sm text-gray-400">sfx-vfx</span>
+                                </div>
+
+                                 <!-- Category: Networking -->
+                                <div class="flex items-center gap-1.5 px-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 mt-2">
+                                    <i class="fa-solid fa-chevron-down text-[8px]"></i>
+                                    NETWORKING
+                                </div>
+                                <div class="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-white/5 text-gray-300 cursor-pointer">
+                                    <span class="text-gray-500 text-base leading-none">#</span> 
+                                    <span class="font-medium text-sm text-gray-400">chat-geral</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-white/5 text-gray-300 cursor-pointer">
+                                    <span class="text-gray-500 text-base leading-none">#</span> 
+                                    <span class="font-medium text-sm text-gray-400">avalia-minha-arte</span>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Tab Bar -->
+                            <div class="h-14 bg-[#1e1f22] border-t border-[#111214] flex justify-around items-center text-gray-400 text-xl shrink-0 pb-1">
+                                <i class="fa-brands fa-discord text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]"></i>
+                                <i class="fa-solid fa-magnifying-glass hover:text-white transition-colors"></i>
+                                <i class="fa-regular fa-bell hover:text-white transition-colors"></i>
+                                <div class="w-7 h-7 rounded-full bg-brandPurple flex items-center justify-center font-bold text-[10px] text-white border border-white/20">AD</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Informações -->
+                <div class="lg:col-span-6 flex flex-col gap-6 text-left">
+                    <span class="text-xs font-bold uppercase tracking-[3px] text-brandNeonCyan">// ARSENAL DIGITAL CHANNELS</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight uppercase">
+                        CANAIS TOTALMENTE CATEGORIZADOS
+                    </h3>
+                    <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                        Conforme você pode ver no print real do nosso servidor, dividimos tudo por categorias lógicas: 
+                    </p>
+
+                    <!-- Lista de Categorias -->
+                    <div class="flex flex-col gap-4 mt-2">
+                        
+                        <div class="flex gap-4 items-start p-4 rounded-xl bg-white/5 border border-white/5">
+                            <div class="w-10 h-10 rounded-lg bg-brandNeonCyan/10 flex items-center justify-center text-brandNeonCyan shrink-0 mt-0.5">
+                                <i class="fa-solid fa-paint-brush"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-white text-sm uppercase">Categoria Design</h4>
+                                <p class="text-gray-400 text-xs mt-1">Salas contendo os packs exclusivos para Photoshop, Shapes, Recortes de alta definição e os 200GB de templates de alta conversão.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start p-4 rounded-xl bg-white/5 border border-white/5">
+                            <div class="w-10 h-10 rounded-lg bg-brandPurple/10 flex items-center justify-center text-brandPurple shrink-0 mt-0.5">
+                                <i class="fa-solid fa-bezier-curve"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-white text-sm uppercase">Categoria Canva / CorelDraw</h4>
+                                <p class="text-gray-400 text-xs mt-1">Acesso direto ao Freepik Premium (10GB+), além de pacotes otimizados para Corel, logotipos de alto nível, fundos de capas e sublimação.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start p-4 rounded-xl bg-white/5 border border-white/5">
+                            <div class="w-10 h-10 rounded-lg bg-brandNeonGreen/10 flex items-center justify-center text-brandNeonGreen shrink-0 mt-0.5">
+                                <i class="fa-solid fa-hashtag"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-white text-sm uppercase">Salas de Regras e Recursos</h4>
+                                <p class="text-gray-400 text-xs mt-1">Para garantir a ordem e fornecer materiais limpos de forma dinâmica direto nos links dedicados.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: OUR SERVICES -->
+    <section id="services" class="bg-white text-slate-900 py-24 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-[4px] text-brandPurple">O QUE DISPONIBILIZAMOS</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 uppercase tracking-tight">MÓDULOS DE ENTREGA DE DESIGN</h2>
+                <p class="text-gray-500 text-sm sm:text-base mt-2 max-w-2xl mx-auto">Tudo estruturado e organizado em categorias cirúrgicas para acelerar as suas produções de ponta.</p>
+            </div>
+
+            <!-- Grid de Módulos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+                
+                <!-- Módulo 1: Canva -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-xl hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#00C4CC]/10 flex items-center justify-center mb-6">
+                            <span class="text-[#00C4CC] text-2xl font-black">C</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2 uppercase">PACKS CANVA PRO</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">Acesse artes prontas de alta conversão, carrosséis estratégicos estruturados e layouts prontos.</p>
+                    </div>
+                    <div class="mt-6 border-t border-slate-200/60 pt-4 flex justify-between items-center text-xs font-bold text-brandPurple uppercase">
+                        <span>Acesso Instantâneo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Módulo 2: Photoshop -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-xl hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#00C8FF]/10 flex items-center justify-center mb-6">
+                            <span class="text-[#00C8FF] text-xl font-extrabold">Ps</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2 uppercase">PHOTOSHOP PSD</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">Flyers de eventos, social media esportivo, mockups realistas e presets cinemáticos editáveis.</p>
+                    </div>
+                    <div class="mt-6 border-t border-slate-200/60 pt-4 flex justify-between items-center text-xs font-bold text-brandPurple uppercase">
+                        <span>Acesso Instantâneo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Módulo 3: CorelDraw & Illustrator -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-xl hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#33A852]/10 flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-bezier-curve text-[#33A852] text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2 uppercase">CORELDRAW & AI</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">Vetores organizados de forma profissional, logotipos e identidades 100% editáveis.</p>
+                    </div>
+                    <div class="mt-6 border-t border-slate-200/60 pt-4 flex justify-between items-center text-xs font-bold text-brandPurple uppercase">
+                        <span>Acesso Instantâneo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Módulo 4: Fontes & 3D -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-xl hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#FF007A]/10 flex items-center justify-center mb-6">
+                            <span class="text-[#FF007A] text-xl font-bold italic">3D</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2 uppercase">FONTES & ASSETS 3D</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">Tipografias importadas raras e assets 3D isolados em altíssima definição para designs.</p>
+                    </div>
+                    <div class="mt-6 border-t border-slate-200/60 pt-4 flex justify-between items-center text-xs font-bold text-brandPurple uppercase">
+                        <span>Acesso Instantâneo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: PACK DE EDIÇÃO & DESIGN -->
+    <section id="packs" class="bg-gradient-to-b from-[#05070B] to-[#0D111A] py-24 relative z-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <span class="text-sm font-bold uppercase tracking-[4px] text-brandNeonCyan">// COFRE DE ASSETS</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-3 uppercase tracking-tight">
+                    PACK DE EDIÇÃO & DESIGN
+                </h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                    Leve suas edições e artes para outro nível com packs completos de edição e design, usados por criadores de conteúdo, editores e designers que buscam qualidade, impacto visual e agilidade no workflow.
+                </p>
+                <p class="text-gray-400 mt-2 max-w-2xl mx-auto text-xs sm:text-sm">
+                    Todos os packs são 100% digitais, sem risco de direitos autorais, organizados e prontos para uso em softwares de edição e design como After Effects, Premiere, Photoshop, CapCut e outros.
+                </p>
+            </div>
+
+            <!-- Highlights Checklist -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-16 text-center">
+                <div class="p-4 rounded-2xl glass-card border border-white/5">
+                    <i class="fa-solid fa-circle-check text-brandNeonGreen text-2xl mb-2"></i>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Conteúdo selecionado</h4>
+                </div>
+                <div class="p-4 rounded-2xl glass-card border border-white/5">
+                    <i class="fa-solid fa-circle-check text-brandNeonCyan text-2xl mb-2"></i>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Alta qualidade</h4>
+                </div>
+                <div class="p-4 rounded-2xl glass-card border border-white/5">
+                    <i class="fa-solid fa-circle-check text-brandViolet text-2xl mb-2"></i>
+                    <h4 class="text-xs font-bold text-white tracking-wider">Ideal para YouTube, Reels, TikTok e Design</h4>
+                </div>
+                <div class="p-4 rounded-2xl glass-card border border-white/5">
+                    <i class="fa-solid fa-circle-check text-brandNeonGreen text-2xl mb-2"></i>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Entrega digital imediata</h4>
+                </div>
+            </div>
+
+            <div class="text-center mb-8">
+                <h3 class="text-xl sm:text-2xl font-bold tracking-widest text-brandNeonCyan uppercase">// COFRE DE ARQUIVOS DISPONÍVEIS</h3>
+            </div>
+
+            <!-- Packs Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20 text-left">
+                
+                <!-- PNG -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandNeonCyan/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandNeonCyan/10 text-brandNeonCyan text-[10px] font-extrabold uppercase">6.5GB</span>
+                            <i class="fa-solid fa-image text-brandNeonCyan text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">IMAGENS EM PNG</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Elementos recortados prontos para thumbnails, designs e edições rápidas com transparência perfeita.</p>
+                    </div>
+                </div>
+
+                <!-- VHS & Glitch -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandPurple/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandPurple/10 text-brandPurple text-[10px] font-extrabold uppercase">6.58GB</span>
+                            <i class="fa-solid fa-clapperboard text-brandPurple text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">VHS & GLITCH</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Efeitos retrô, glitch e distorções visuais projetados para criar vídeos impactantes e modernos.</p>
+                    </div>
+                </div>
+
+                <!-- FONTES HYPADAS -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandViolet/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandViolet/10 text-brandViolet text-[10px] font-extrabold uppercase">7.50GB</span>
+                            <i class="fa-solid fa-font text-brandViolet text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">FONTES HYPADAS</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Fontes modernas e chamativas perfeitas para títulos, thumbs memoráveis e identidade visual forte.</p>
+                    </div>
+                </div>
+
+                <!-- MANGA PNG + BRINDE -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandNeonCyan/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandNeonGreen/10 text-brandNeonGreen text-[10px] font-extrabold uppercase">5GB + BRINDE</span>
+                            <i class="fa-solid fa-book-open text-brandNeonGreen text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">MANGA PNG</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Elementos de mangá estilizados, efeitos de impacto visual de anime e bônus exclusivos inclusos.</p>
+                    </div>
+                </div>
+
+                <!-- SFX + VFX (BRINDE) -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandPurple/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandPurple/10 text-brandPurple text-[10px] font-extrabold uppercase">7GB BRINDE</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-brandPurple text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">SFX + VFX</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Efeitos sonoros e visuais de transição, impacto e ambiência para deixar seus vídeos dinâmicos.</p>
+                    </div>
+                </div>
+
+                <!-- BACKGROUNDS -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandViolet/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandViolet/10 text-brandViolet text-[10px] font-extrabold uppercase">10GB</span>
+                            <i class="fa-solid fa-photo-film text-brandViolet text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">BACKGROUNDS</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Fundos animados e estáticos de alta resolução para vídeos, designs criativos e apresentações.</p>
+                    </div>
+                </div>
+
+                <!-- TRANSIÇÕES -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandNeonCyan/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandNeonCyan/10 text-brandNeonCyan text-[10px] font-extrabold uppercase">7.2GB</span>
+                            <i class="fa-solid fa-arrow-right-arrow-left text-brandNeonCyan text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">TRANSIÇÕES</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Transições de vídeo profissionais para cortes e emendas muito mais fluidas, modernas e rítmicas.</p>
+                    </div>
+                </div>
+
+                <!-- TEXTURAS -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandPurple/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandPurple/10 text-brandPurple text-[10px] font-extrabold uppercase">11GB</span>
+                            <i class="fa-solid fa-bezier-curve text-brandPurple text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">TEXTURAS</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Texturas variadas e granulações premium para enriquecer artes estáticas e composições complexas.</p>
+                    </div>
+                </div>
+
+                <!-- OVERLAYS (MAIS USADOS) -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandViolet/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandViolet/10 text-brandViolet text-[10px] font-extrabold uppercase">12GB MAIS USADO</span>
+                            <i class="fa-solid fa-layer-group text-brandViolet text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">OVERLAYS</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Overlays populares no mercado para efeitos de luz sutil, partículas dinâmicas e motion design.</p>
+                    </div>
+                </div>
+
+                <!-- PACK DESIGNER -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandNeonCyan/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandNeonGreen/10 text-brandNeonGreen text-[10px] font-extrabold uppercase">DESIGN ESSENTIALS</span>
+                            <i class="fa-solid fa-pen-nib text-brandNeonGreen text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">PACK DESIGNER</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Conteúdos totalmente focados em design gráfico moderno e estruturação de identidade visual premium.</p>
+                    </div>
+                </div>
+
+                <!-- PACK CONTENDO TUDO -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5 hover:border-brandPurple/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandPurple/10 text-brandPurple text-[10px] font-extrabold uppercase">5.30GB COMPLETO</span>
+                            <i class="fa-solid fa-box-archive text-brandPurple text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">PACK CONTENDO TUDO</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Uma curadoria e seleção cirúrgica completa dos principais arquivos e formatos para uso geral.</p>
+                    </div>
+                </div>
+
+                <!-- PACK EDITOR PROFISSIONAL (MAIS HYPADO) -->
+                <div class="glass-card rounded-2xl p-6 border-2 border-brandNeonCyan hover:border-brandNeonCyan transition-all duration-300 flex flex-col justify-between relative overflow-hidden shadow-lg shadow-brandNeonCyan/5">
+                    <div class="absolute top-0 right-0 bg-brandNeonCyan text-darkBg text-[9px] font-extrabold px-3 py-1 rounded-bl-xl uppercase tracking-wider">MAIS HYPADO</div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-1 rounded bg-brandNeonCyan/10 text-brandNeonCyan text-[10px] font-extrabold uppercase">55GB</span>
+                            <i class="fa-solid fa-video text-brandNeonCyan text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white mb-2 uppercase">PACK EDITOR PROFISSIONAL</h4>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">O pacote mais vendido da internet. Absolutamente tudo que um editor de elite precisa para construir vídeos de altíssimo nível.</p>
+                    </div>
+                </div>
+
+                <!-- PACK SUPREMO (CONTÉM TUDO) -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-3 glass-card rounded-2xl p-8 border-2 border-brandViolet hover:border-brandViolet transition-all duration-300 flex flex-col md:flex-row gap-6 justify-between items-center shadow-xl shadow-brandViolet/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brandViolet text-white text-[9px] font-extrabold px-3 py-1 rounded-bl-xl uppercase tracking-wider">DEFINITIVO</div>
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-16 h-16 rounded-2xl bg-brandViolet/10 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-crown text-brandViolet text-3xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="px-2.5 py-0.5 rounded bg-brandViolet/10 text-brandViolet text-[10px] font-extrabold uppercase mb-1 inline-block">200GB DE CONTEÚDO</span>
+                            <h4 class="text-xl sm:text-2xl font-black text-white uppercase leading-tight">PACK SUPREMO</h4>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-1 max-w-xl">O pacote de assets definitivo. Todos os pacotes listados acima reunidos em um único diretório com máxima qualidade e organização impecável.</p>
+                        </div>
+                    </div>
+                    <a href="#pricing-standalone" class="w-full md:w-auto text-center px-8 py-4 bg-gradient-to-r from-brandPurple to-brandViolet text-white font-extrabold text-sm rounded-xl hover:opacity-90 transition shrink-0 whitespace-nowrap">
+                        GARANTIR PACK SUPREMO
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- ACESSO MENSAL HIGHLIGHT -->
+            <div class="py-6 px-8 rounded-3xl bg-gradient-to-r from-brandPurple/20 via-brandDeepPurple/30 to-brandViolet/20 border border-white/10 text-center max-w-3xl mx-auto mb-20 shadow-lg relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0,transparent_100%)]"></div>
+                <h3 class="text-xl sm:text-2xl font-black tracking-[3px] text-brandNeonCyan uppercase z-10 relative">
+                    🚀 - ACESSO MENSAL A TODOS OS PACKS -
+                </h3>
+            </div>
+
+            <!-- FOR WHOM IS THIS PACK -->
+            <div class="max-w-4xl mx-auto glass-card p-8 sm:p-12 rounded-3xl border border-white/5 relative mb-12">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold text-brandNeonCyan uppercase tracking-widest">// PARA QUEM É ESTE PACK?</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white uppercase mt-1">IDEAL PARA QUEM QUER SE DESTACAR NO VISUAL</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-brandNeonGreen/10 flex items-center justify-center text-brandNeonGreen shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-white text-base">Editores de vídeo</h4>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-0.5">Querem dinamismo, efeitos VHS/Glitch e transições fluidas e rápidas.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-brandNeonGreen/10 flex items-center justify-center text-brandNeonGreen shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-white text-base">Designers gráficos</h4>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-0.5">Buscam mockups realistas de dispositivos e fontes com forte apelo visual.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-brandNeonGreen/10 flex items-center justify-center text-brandNeonGreen shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-white text-base">Criadores de conteúdo</h4>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-0.5">Precisam de thumbnails profissionais e títulos chamativos para o algoritmo.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-brandNeonGreen/10 flex items-center justify-center text-brandNeonGreen shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-white text-base">Social media</h4>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-0.5">Desejam criar artes envolvendo posts de alto impacto para Reels/TikTok.</p>
+                        </div>
+                    </div>
+                    <div class="col-span-1 sm:col-span-2 flex items-start gap-3.5 pt-4 border-t border-white/5">
+                        <div class="w-8 h-8 rounded-full bg-brandNeonCyan/10 flex items-center justify-center text-brandNeonCyan shrink-0 mt-0.5">
+                            <i class="fa-solid fa-bolt text-xs"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-white text-base">Quem quer acelerar resultados e elevar o nível das edições</h4>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-0.5">Garante um workflow incrivelmente ágil com arquivos organizados e prontos de forma imediata.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION: RECENT PROJECTS -->
+    <section id="previa" class="bg-white text-[#05070B] py-24 relative z-20 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-[4px] text-brandPurple">PREVIA DOS MATERIAIS</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 uppercase tracking-tight">PROJETOS & RECURSOS RECENTES</h2>
+                <p class="text-gray-500 text-sm sm:text-base mt-2 max-w-2xl mx-auto">Veja exemplos reais do nível de entrega de nossos materiais editáveis.</p>
+            </div>
+
+            <!-- Bullet Informativos em Grade Superior -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 text-left">
+                <div class="p-5 rounded-2xl border border-amber-200 bg-amber-500/5">
+                    <span class="text-amber-600 text-sm font-bold">❗ Compatibilidade Total</span>
+                    <p class="text-slate-600 text-xs mt-2 leading-relaxed">Os packs NÃO são exclusivos do Photoshop, eles podem ser usados em qualquer app ou site que permita upload de mídias.</p>
+                </div>
+                <div class="p-5 rounded-2xl border border-cyan-200 bg-cyan-500/5">
+                    <span class="text-cyan-600 text-sm font-bold">🫧 Imagens de Guia</span>
+                    <p class="text-slate-600 text-xs mt-2 leading-relaxed">Cada produto contém imagens de referência que te guiarão para produzir o melhor design possível.</p>
+                </div>
+                <div class="p-5 rounded-2xl border border-purple-200 bg-purple-500/5">
+                    <span class="text-purple-600 text-sm font-bold">🎨 Packs Insanos</span>
+                    <p class="text-slate-600 text-xs mt-2 leading-relaxed">Uma curadoria de packs insanos selecionados brutais voltados a design premium para Photoshop.</p>
+                </div>
+                <div class="p-5 rounded-2xl border border-emerald-200 bg-emerald-500/5">
+                    <span class="text-emerald-600 text-sm font-bold">🔥 Impacto Imediato</span>
+                    <p class="text-slate-600 text-xs mt-2 leading-relaxed">Um pacote completo pra deixar qualquer arte profissional e impactante de forma rápida.</p>
+                </div>
+            </div>
+
+            <!-- Sleek Explorer Tree para Visualizar Pastas -->
+            <div class="max-w-4xl mx-auto rounded-2xl bg-[#090C15] border border-slate-800 p-6 shadow-2xl mb-16 text-left text-slate-300 font-mono text-xs sm:text-sm">
+                <div class="flex items-center gap-2 border-b border-slate-800 pb-4 mb-4">
+                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                    <span class="text-xs text-slate-500 ml-2">Explorador de Arquivos VIP v1.0.1</span>
+                </div>
+
+                <div class="space-y-2">
+                    <!-- Pasta 1 -->
+                    <details class="group" open>
+                        <summary class="cursor-pointer text-white font-bold hover:text-brandNeonCyan flex items-center gap-2 select-none">
+                            <i class="fa-solid fa-chevron-right group-open:rotate-90 transition-transform text-[10px]"></i>
+                            <span>📁</span> ✨ PACK +8300 ELEMENTOS | PHOTOSHOP
+                        </summary>
+                        <div class="pl-6 border-l border-slate-800 mt-1 space-y-1 text-slate-400">
+                            <div>├── 📂 Backgrounds</div>
+                            <div>├── 📂 Balões</div>
+                            <div>├── 📂 Bebidas</div>
+                            <div>├── 📂 Brushes</div>
+                            <div>├── 📂 Cantores</div>
+                            <div>├── 📂 Carnaval</div>
+                            <div>├── 📂 Cordas</div>
+                            <div>├── 📂 Elementos 3D</div>
+                            <div>├── 📂 Emoticons</div>
+                            <div>├── 📂 Feliz Ano Novo</div>
+                            <div>├── 📂 Folhas</div>
+                            <div>├── 📂 Grades e Madeiras</div>
+                            <div>├── 📂 Ícone redes sociais</div>
+                            <div>├── 📂 Jogadores</div>
+                            <div>├── 📂 Letras 3D</div>
+                            <div>├── 📂 Luzes</div>
+                            <div>├── 📂 Mascotes</div>
+                            <div>├── 📂 Pack Free Fire</div>
+                            <div>├── 📂 PACK GFX Teu Designer Atualizado!</div>
+                            <div>├── 📂 Paleta de Cores</div>
+                            <div>├── 📂 PNG – Não utilizados nos Flyers</div>
+                            <div>├── 📂 Referências</div>
+                            <div>├── 📂 São João 2020</div>
+                            <div>├── 📂 Texturas</div>
+                            <div>└── 📂 Utilidades</div>
+                        </div>
+                    </details>
+
+                    <!-- Pasta 2 -->
+                    <details class="group mt-2">
+                        <summary class="cursor-pointer text-white font-bold hover:text-brandNeonCyan flex items-center gap-2 select-none">
+                            <i class="fa-solid fa-chevron-right group-open:rotate-90 transition-transform text-[10px]"></i>
+                            <span>📁</span> 📁🎖️ Pack com 5.000 custom shapes para photoshop
+                        </summary>
+                        <div class="pl-6 border-l border-slate-800 mt-1 space-y-1 text-slate-400">
+                            <div>├── 📂 DG Photoshop 500 Custom Shapes Pack 01</div>
+                            <div>├── 📂 DG Photoshop 500 Custom Shapes Pack 02</div>
+                            <div>└── 📂 DG Photoshop 5200 Custom Shapes</div>
+                        </div>
+                    </details>
+
+                    <!-- Pasta 3 -->
+                    <details class="group mt-2">
+                        <summary class="cursor-pointer text-white font-bold hover:text-brandNeonCyan flex items-center gap-2 select-none">
+                            <i class="fa-solid fa-chevron-right group-open:rotate-90 transition-transform text-[10px]"></i>
+                            <span>📁</span> 📁 💣 Pack Elementos para thumbnail
+                        </summary>
+                        <div class="pl-6 border-l border-slate-800 mt-1 space-y-1 text-slate-400">
+                            <div>├── 📂 balão de fala</div>
+                            <div>├── 📂 bandeiraras</div>
+                            <div>├── 📂 Borda</div>
+                            <div>├── 📂 Dinheiro</div>
+                            <div>├── 📂 efeitos</div>
+                            <div>├── 📂 Emoji</div>
+                            <div>├── 📂 Memes</div>
+                            <div>├── 📂 Overlay</div>
+                            <div>├── 📂 Pessoas</div>
+                            <div>├── 📂 Photoshop</div>
+                            <div>├── 📂 PNG UTEIS</div>
+                            <div>├── 📂 Positivo e Negativo</div>
+                            <div>├── 📂 seta</div>
+                            <div>├── 📂 Speed Lines</div>
+                            <div>├── 📂 textura e fogo</div>
+                            <div>└── 📂 thumb</div>
+                        </div>
+                    </details>
+
+                    <!-- Pasta 4 -->
+                    <details class="group mt-2">
+                        <summary class="cursor-pointer text-white font-bold hover:text-brandNeonCyan flex items-center gap-2 select-none">
+                            <i class="fa-solid fa-chevron-right group-open:rotate-90 transition-transform text-[10px]"></i>
+                            <span>📁</span> 📁 💪 Pack de Artes Editáveis [ACADEMIA + EXERCÍCIOS]
+                        </summary>
+                        <div class="pl-6 border-l border-slate-800 mt-1 space-y-1 text-slate-400">
+                            <div>├── 📂 balão de fala</div>
+                            <div>├── 📂 bandeiraras</div>
+                            <div>├── 📂 Borda</div>
+                            <div>├── 📂 Dinheiro</div>
+                            <div>├── 📂 efeitos</div>
+                            <div>├── 📂 Emoji</div>
+                            <div>├── 📂 Memes</div>
+                            <div>├── 📂 Overlay</div>
+                            <div>├── 📂 Pessoas</div>
+                            <div>├── 📂 Photoshop</div>
+                            <div>├── 📂 PNG UTEIS</div>
+                            <div>├── 📂 Positivo e Negativo</div>
+                            <div>├── 📂 seta</div>
+                            <div>├── 📂 Speed Lines</div>
+                            <div>├── 📂 textura e fogo</div>
+                            <div>└── 📂 thumb</div>
+                        </div>
+                    </details>
+
+                    <!-- Pasta 5 -->
+                    <details class="group mt-2">
+                        <summary class="cursor-pointer text-white font-bold hover:text-brandNeonCyan flex items-center gap-2 select-none">
+                            <i class="fa-solid fa-chevron-right group-open:rotate-90 transition-transform text-[10px]"></i>
+                            <span>📁</span> 📁 ✂️ Pack photoshop collection para recortar
+                        </summary>
+                        <div class="pl-6 border-l border-slate-800 mt-1 space-y-1 text-slate-400">
+                            <div>├── 📄 00_Night view material_01_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_02_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_03_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_04_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_05_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_06_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_07_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_08_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_09_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_10_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_11_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_12_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_13_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_14_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_15_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_16_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_17_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_18_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_19_Ditim.jpg</div>
+                            <div>├── 📄 00_Night view material_20_Ditim.jpg</div>
+                            <div>├── 📄 00_Snow creatives_01_Ditim.jpg</div>
+                            <div>├── 📄 00_Snow creatives_02_Ditim.jpg</div>
+                            <div>├── 📄 00_Snow creatives_03_Ditim.jpg</div>
+                            <div>├── 📄 00_Snow creatives_04_Ditim.jpg</div>
+                            <div>├── 📄 00_Snow creatives_05_Ditim.jpg</div>
+                            <div>├── 📄 00_Snow creatives_06_Ditim.jpg</div>
+                            <div>├── 📄 00_Snow creatives_07_Ditim.jpg</div>
+                            <div>├── 📄 00_Snow creatives_08_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_01_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_02_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_03_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_04_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_05_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_06_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_07_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_08_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_09_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_10_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_11_Ditim.jpg</div>
+                            <div>├── 📄 02_Pavilion Collection_12_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_01_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_02_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_03_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_04_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_05_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_06_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_07_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_08_Ditim.jpg</div>
+                            <div>├── 📄 02_Tree Collection_09_Ditim.jpg</div>
+                            <div>└── 📄 02_Tree Collection_10_Ditim.jpg</div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION: STANDALONE OFERTA IRRECUSÁVEL (Pricing Section) -->
+    <section id="pricing-standalone" class="py-24 relative z-20 border-t border-white/5 bg-[#05070B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-sm font-bold uppercase tracking-[4px] text-brandNeonCyan">// INVESTIMENTO ESTRATÉGICO</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-3 uppercase tracking-tight">
+                    OFERTA IRRECUSÁVEL
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brandPurple to-brandNeonCyan mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="max-w-xl mx-auto relative px-4">
+                <!-- Glowing Purple Backdrop behind card -->
+                <div class="absolute inset-0 bg-brandViolet/20 blur-[50px] rounded-3xl -z-10"></div>
+
+                <!-- Highly Detailed Premium Offer Card (Neon Cyberpunk Theme) -->
+                <div class="glass-card rounded-[32px] p-8 md:p-12 text-center border-2 border-brandViolet/60 shadow-[0_0_50px_rgba(139,92,246,0.3)]">
+                    <span class="text-sm font-semibold tracking-wider text-gray-500 line-through uppercase block mb-1">De R$ 97,00/mês</span>
+                    <div class="text-white font-extrabold text-5xl md:text-6xl flex justify-center items-baseline mb-8">
+                        <span class="text-brandNeonGreen" style="text-shadow: 0 0 35px rgba(0, 255, 102, 0.4);">R$ 29,90</span><span class="text-gray-400 text-lg font-medium">/mês</span>
+                    </div>
+
+                    <ul class="flex flex-col gap-4 text-left max-w-[340px] mx-auto mb-10">
+                        <li class="flex items-center gap-3 text-sm font-bold text-white tracking-wide uppercase">
+                            <i class="fa-solid fa-check text-brandNeonGreen bg-brandNeonGreen/10 p-1.5 rounded-full text-xs"></i>
+                            ATUALIZAÇÕES MENSAIS
+                        </li>
+                        <li class="flex items-center gap-3 text-sm font-bold text-white tracking-wide uppercase">
+                            <i class="fa-solid fa-check text-brandNeonGreen bg-brandNeonGreen/10 p-1.5 rounded-full text-xs"></i>
+                            CANAL DE NETWORKING
+                        </li>
+                        <li class="flex items-center gap-3 text-sm font-bold text-white tracking-wide uppercase">
+                            <i class="fa-solid fa-check text-brandNeonGreen bg-brandNeonGreen/10 p-1.5 rounded-full text-xs"></i>
+                            CANCELAMENTO FÁCIL
+                        </li>
+                    </ul>
+
+                    <a href="https://pay.kirvano.com/5a7d83e2-9bf4-46b0-97b9-1cd71fc0db04" target="_blank" rel="noopener noreferrer" class="w-full text-center block bg-gradient-to-r from-brandPurple to-brandViolet hover:from-brandPurple/90 hover:to-brandViolet/90 text-white font-extrabold py-5 rounded-2xl text-sm tracking-widest uppercase transition duration-300 shadow-[0_0_35px_rgba(139,92,246,0.35)] hover:shadow-[0_0_50px_rgba(139,92,246,0.6)] transform hover:-translate-y-0.5">
+                        GARANTIR MEU ACESSO COM DESCONTO
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION (White Theme) -->
+    <section class="bg-white text-[#05070B] py-24 border-b border-slate-100 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-[4px] text-brandPurple">O QUE DIZEM NOSSOS DESIGNERS</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 uppercase tracking-tight">FEEDBACK DOS MEMBROS</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
+                
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="text-brandPurple mb-4">
+                            <i class="fa-solid fa-quote-left text-3xl opacity-40"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+                            "A biblioteca de mockups de dispositivos me salvou de gastar centenas de dólares em assinaturas gringas de plataformas de apresentação. Os assets são impecáveis e dão uma autoridade bizarra ao portfolio."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-slate-100 pt-5">
+                        <img class="h-12 w-12 rounded-full border-2 border-brandPurple" src="https://placehold.co/100x100/6366f1/ffffff?text=CS" alt="Camila Santos" />
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900 leading-tight">Camila Santos</h4>
+                            <p class="text-[11px] text-gray-500 font-semibold mt-0.5">Designer Gráfico</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="text-brandPurple mb-4">
+                            <i class="fa-solid fa-quote-left text-3xl opacity-40"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+                            "Os 200GB de pacotes de edição são sensacionais. O pack de transições de 7.2GB e as overlays mudaram drasticamente o tempo que eu gasto renderizando criativos para o Reels. Pagou-se no primeiro dia!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-slate-100 pt-5">
+                        <img class="h-12 w-12 rounded-full border-2 border-brandPurple" src="https://placehold.co/100x100/6366f1/ffffff?text=LF" alt="Lucas Ferreira" />
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900 leading-tight">Lucas Ferreira</h4>
+                            <p class="text-[11px] text-gray-500 font-semibold mt-0.5">Designer Freelancer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="text-brandPurple mb-4">
+                            <i class="fa-solid fa-quote-left text-3xl opacity-40"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
+                            "O suporte e a velocidade de atualização dos links são fenomenais. Toda semana tem novidades. Se você trabalha com identidade visual e criativos de performance, essa comunidade é obrigatória."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-slate-100 pt-5">
+                        <img class="h-12 w-12 rounded-full border-2 border-brandPurple" src="https://placehold.co/100x100/6366f1/ffffff?text=MC" alt="Mateus Costa" />
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900 leading-tight">Mateus Costa</h4>
+                            <p class="text-[11px] text-gray-500 font-semibold mt-0.5">Social Media e Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & CTA SECTION -->
+    <footer class="bg-darkBg pt-20 pb-12 text-gray-400 relative border-t border-white/5 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/5 items-center">
+                <!-- CTA Left -->
+                <div class="lg:col-span-6 flex flex-col gap-4 text-left">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight">
+                        PRONTO PARA MUDAR O JOGO <br><span class="bg-gradient-to-r from-brandPurple to-brandViolet bg-clip-text text-transparent">E COBRAR MAIS PELOS SEUS PROJETOS?</span>
+                    </h3>
+                    <p class="text-sm max-w-md">
+                        Faça parte da nossa comunidade exclusiva e garanta o acesso ilimitado ao maior acervo e packs de edição do mercado nacional.
+                    </p>
+                    
+                    <div class="mt-4 p-8 rounded-3xl bg-gradient-to-r from-brandPurple/15 to-brandViolet/15 border-2 border-brandViolet/30 max-w-md relative overflow-hidden">
+                        <span class="preco-antigo block text-sm font-semibold tracking-wider text-gray-500 line-through">De R$ 97,00/mês</span>
+                        <div class="text-white font-extrabold text-5xl flex items-baseline mt-1 mb-6">
+                            <span class="text-brandNeonGreen">R$ 29,90</span><span class="text-gray-400 text-lg font-medium">/mês</span>
+                        </div>
+                        
+                        <a href="https://pay.kirvano.com/5a7d83e2-9bf4-46b0-97b9-1cd71fc0db04" target="_blank" rel="noopener noreferrer" class="w-full text-center block bg-gradient-to-r from-brandPurple to-brandViolet hover:from-brandPurple/90 hover:to-brandViolet/90 text-white font-extrabold py-4 rounded-xl shadow-lg shadow-brandPurple/20 transition duration-200">
+                            GARANTIR MEU ACESSO COM DESCONTO
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Info Right -->
+                <div class="lg:col-span-6 flex flex-col md:flex-row gap-8 justify-between md:items-center">
+                    <!-- WhatsApp Floating CTA Style -->
+                    <a href="https://wa.me/5588992583281?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20comunidade%20no%20Discord%20do%20Arsenal%20Digital" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold p-4 sm:p-5 rounded-2xl flex items-center gap-4 transition duration-200 shadow-xl shadow-green-500/10">
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-[10px] text-white/80 block uppercase font-bold leading-none">DÚVIDAS NO</span>
+                            <span class="text-sm text-white font-extrabold mt-0.5 leading-none">WHATSAPP</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Brand Info -->
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-10 gap-6 text-xs font-semibold text-gray-500">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/5 p-2 rounded-lg">
+                        <i class="fa-solid fa-bezier-curve text-brandPurple text-sm"></i>
+                    </div>
+                    <span class="text-white text-sm font-extrabold tracking-widest">ARSENAL DIGITAL</span>
+                </div>
+                <p>© 2026 ARSENAL DIGITAL. Todos os direitos reservados. Status: ONLINE</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Hamburguer Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
